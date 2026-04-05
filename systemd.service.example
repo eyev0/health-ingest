@@ -1,0 +1,15 @@
+[Unit]
+Description=Health Ingest Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/health-ingest
+ExecStart=/usr/bin/env node /opt/health-ingest/server.js
+Restart=always
+RestartSec=3
+User=health-ingest
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
